@@ -1,385 +1,174 @@
 # Library Management System
 
-A Library Management System built using Python, FastAPI, Streamlit, SQLAlchemy, and PostgreSQL. The application provides a simple interface to manage library book records through Create, Read, Update, and Delete operations.
+A library management application with a FastAPI backend, Streamlit frontend, and PostgreSQL database. It allows users to add, view, update, and delete book records.
 
-## Project Overview
+## Features
 
-Managing book records manually can be time-consuming and difficult to maintain.
-
-This project provides a simple digital solution for managing library information. Users can add new books, view available books, update existing records, and delete books through an interactive Streamlit interface.
-
-The application uses FastAPI to handle backend API requests, SQLAlchemy for database operations, and PostgreSQL for persistent data storage.
-
-## Key Features
-
-- Add new books to the library.
-- View all available books.
-- Retrieve book information using its ID.
-- Update existing book details.
-- Delete books from the library.
-- Store book records in PostgreSQL.
-- Use SQLAlchemy ORM for database operations.
-- Validate incoming data using Pydantic.
-- Interactive Streamlit frontend.
-- FastAPI Swagger documentation for API testing.
+- Add new books with title, author, genre, and published year.
+- View all books in a table.
+- Retrieve a book by its ID through the API.
+- Update an existing book.
+- Delete a book.
+- Store book records in PostgreSQL using SQLAlchemy.
+- Validate API request data with Pydantic.
+- Explore API endpoints through FastAPI Swagger documentation.
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| Python | Core application development |
-| FastAPI | Backend REST API development |
-| Streamlit | Interactive frontend |
-| PostgreSQL | Relational database |
-| SQLAlchemy | Database ORM |
-| Pydantic | Request data validation |
-| Psycopg2 | PostgreSQL connectivity |
-| Uvicorn | Running the FastAPI server |
-| Requests | Frontend-to-backend communication |
-| Pandas | Displaying book records |
-
-## Project Architecture
-
-```text
-             User
-              |
-              |
-       Streamlit Frontend
-              |
-              |
-        HTTP Requests
-              |
-              |
-        FastAPI Backend
-              |
-              |
-       Pydantic Validation
-              |
-              |
-       SQLAlchemy ORM
-              |
-              |
-        PostgreSQL
-              |
-              |
-       Store Book Records
-              |
-              |
-       Return API Response
-              |
-              |
-       Display Results
-```
+- Python
+- FastAPI
+- Streamlit
+- PostgreSQL
+- SQLAlchemy
+- Pydantic
+- Psycopg2
+- Requests
+- Pandas
+- Uvicorn
+- python-dotenv
 
 ## Project Structure
 
 ```text
 Library_Management_System/
-|
-|-- app.py
-|-- main.py
-|-- database.py
-|-- models.py
-|-- schemas.py
-|-- requirements.txt
-|-- .gitignore
+├── app.py
+├── main.py
+├── database.py
+├── models.py
+├── schemas.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-### Main Files
+## API Endpoints
 
-**app.py**
-
-Contains the Streamlit frontend. Users can add books, view all books, update existing records, and delete books.
-
-**main.py**
-
-Contains the FastAPI application and REST API endpoints. It handles book creation, retrieval, updating, and deletion.
-
-**database.py**
-
-Configures the PostgreSQL database connection using SQLAlchemy. It creates the database engine and session factory.
-
-**models.py**
-
-Defines the SQLAlchemy Book model and its database table structure.
-
-**schemas.py**
-
-Defines Pydantic models for validating incoming book data and structuring API responses.
-
-**requirements.txt**
-
-Contains the Python dependencies required to run the project.
-
-## Database Design
-
-The application uses a PostgreSQL database named `library_db`.
-
-### Books Table
-
-| Column | Data Type | Description |
+| Method | Endpoint | Description |
 |---|---|---|
-| id | Integer | Primary key |
-| title | String | Book title |
-| author | String | Book author |
-| genre | String | Book category |
-| published_year | Integer | Year of publication |
+| POST | `/books` | Add a book |
+| GET | `/books` | Get all books |
+| GET | `/books/{book_id}` | Get a book by ID |
+| PUT | `/books/{book_id}` | Update a book |
+| DELETE | `/books/{book_id}` | Delete a book |
+| GET | `/` | API welcome response |
 
-### SQL Table Structure
+### Example request
 
-```sql
-CREATE TABLE books (
-    id SERIAL PRIMARY KEY,
-    title VARCHAR NOT NULL,
-    author VARCHAR NOT NULL,
-    genre VARCHAR NOT NULL,
-    published_year INTEGER
-);
+```json
+{
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "genre": "Software Engineering",
+  "published_year": 2008
+}
 ```
 
-## Installation and Setup
+## Prerequisites
 
-### 1. Clone the Repository
+- Python 3.10 or later.
+- PostgreSQL installed and running.
+- A PostgreSQL database created for this project.
+
+## Installation
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/phanikumar-145/Library_Management_System.git
-```
-
-Navigate to the project directory:
-
-```bash
 cd Library_Management_System
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create a virtual environment
 
-```bash
-python -m venv venv
+**Windows PowerShell**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 ```
 
-Activate the virtual environment on Windows:
+**macOS/Linux**
 
 ```bash
-venv\Scripts\activate
+python -m venv .venv
+source .venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure PostgreSQL
+### 4. Create the PostgreSQL database
 
-Make sure PostgreSQL is installed and running.
-
-Create a database named:
+Create a database named `library_db` using PostgreSQL or pgAdmin:
 
 ```sql
 CREATE DATABASE library_db;
 ```
 
-The current database configuration in `database.py` is:
+### 5. Configure the database connection
 
-```python
-DATABASE_URL = "postgresql://postgres:root@localhost:5432/library_db"
+Copy `.env.example` to a local file named `.env` and update the connection string with your PostgreSQL username and password.
+
+```env
+DATABASE_URL=postgresql://postgres:your_password@localhost:5432/library_db
 ```
 
-Update the username, password, host, and database name according to your PostgreSQL configuration.
+Do not upload `.env` or publish your database password.
 
-### 5. Start the FastAPI Backend
+## Run the Application
 
-Run the following command:
+The application has two parts. Run them in separate terminals from the project directory. Activate the virtual environment in both terminals.
+
+**Terminal 1: Start the FastAPI backend**
 
 ```bash
 uvicorn main:app --reload
 ```
 
-The backend will run at:
+The backend runs at `http://127.0.0.1:8000`.
 
-```text
-http://127.0.0.1:8000
-```
-
-### 6. Open FastAPI Documentation
-
-Visit:
+FastAPI interactive documentation:
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
-You can test the API endpoints using Swagger UI.
-
-### 7. Start the Streamlit Frontend
-
-Open a second terminal and activate the virtual environment.
-
-Run:
+**Terminal 2: Start the Streamlit frontend**
 
 ```bash
 streamlit run app.py
 ```
 
-The Library Management System interface will open in your browser.
+Open the local URL printed by Streamlit in your browser.
 
-Make sure the FastAPI backend is running before using the Streamlit frontend.
+## How It Works
 
-## API Endpoints
+1. The user performs an action in the Streamlit interface.
+2. The frontend sends an HTTP request to the FastAPI backend using the Requests library.
+3. FastAPI validates incoming book data with the Pydantic schema.
+4. SQLAlchemy communicates with the PostgreSQL database.
+5. The API returns the result to Streamlit.
+6. Streamlit displays the result or the list of books.
 
-The application provides the following REST API endpoints.
+## Important Notes
 
-### 1. Add a Book
-
-**Method:** POST
-
-**Endpoint:**
-
-```http
-/books
-```
-
-Request body:
-
-```json
-{
-  "title": "Python Programming",
-  "author": "John Smith",
-  "genre": "Programming",
-  "published_year": 2024
-}
-```
-
-Adds a new book to the database.
-
-### 2. View All Books
-
-**Method:** GET
-
-**Endpoint:**
-
-```http
-/books
-```
-
-Returns all available book records.
-
-### 3. Get Book by ID
-
-**Method:** GET
-
-**Endpoint:**
-
-```http
-/books/{book_id}
-```
-
-Example:
-
-```http
-/books/1
-```
-
-Retrieves a specific book using its ID.
-
-If the requested book does not exist, the API returns a 404 error.
-
-### 4. Update a Book
-
-**Method:** PUT
-
-**Endpoint:**
-
-```http
-/books/{book_id}
-```
-
-Request body:
-
-```json
-{
-  "title": "Advanced Python Programming",
-  "author": "John Smith",
-  "genre": "Programming",
-  "published_year": 2025
-}
-```
-
-Updates the details of an existing book.
-
-### 5. Delete a Book
-
-**Method:** DELETE
-
-**Endpoint:**
-
-```http
-/books/{book_id}
-```
-
-Example:
-
-```http
-/books/1
-```
-
-Deletes the selected book from the database.
-
-### 6. Home Endpoint
-
-**Method:** GET
-
-**Endpoint:**
-
-```http
-/
-```
-
-Returns a welcome response from the API.
-
-## How to Use the Application
-
-1. Start the PostgreSQL database.
-2. Run the FastAPI backend.
-3. Start the Streamlit frontend.
-4. Select Add Book from the sidebar.
-5. Enter the book title, author, genre, and publication year.
-6. Click Add to save the book.
-7. Select View Books to display available records.
-8. Select Update Book to modify an existing record using its ID.
-9. Select Delete Book to remove a book using its ID.
-
-## CRUD Operations
-
-| Operation | HTTP Method | Endpoint |
-|---|---|---|
-| Create | POST | `/books` |
-| Read all | GET | `/books` |
-| Read by ID | GET | `/books/{book_id}` |
-| Update | PUT | `/books/{book_id}` |
-| Delete | DELETE | `/books/{book_id}` |
+- The backend and frontend must both be running for the full application to work.
+- PostgreSQL must be running and the `library_db` database must exist.
+- The updated `database.py` reads the database URL from the `DATABASE_URL` environment variable.
+- The Streamlit frontend currently uses `http://127.0.0.1:8000` as its API address. Configure this separately before deploying the frontend and backend to different hosts.
+- The current API does not include authentication, authorization, pagination, or automated tests.
+- This is a learning project. Do not use it to store sensitive or production library data without adding appropriate security and operational controls.
 
 ## Future Improvements
 
-- Add member registration and management.
-- Implement book borrowing and return functionality.
-- Track book availability.
-- Add search functionality by title and author.
-- Implement overdue book tracking.
-- Add user authentication and authorization.
-- Introduce role-based access for librarians and members.
+- Add user login and role-based access.
+- Add search and filtering by title, author, or genre.
 - Add pagination for large book collections.
-- Improve frontend validation and error handling.
-- Move database credentials into environment variables.
-
-## Author
-
-**Phani Kumar**
-
-AI/ML and Generative AI Developer
-
-GitHub: https://github.com/phanikumar-145
-
-## Project Purpose
-
-This project demonstrates practical implementation of REST API development, CRUD operations, relational database management, SQLAlchemy ORM, Pydantic validation, and frontend-backend integration using Python.
+- Add automated tests for API endpoints.
+- Use Alembic for database migrations.
+- Add configurable frontend API URL and deployment instructions.
+- Add validation for publication year and duplicate book records.
